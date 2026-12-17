@@ -3,133 +3,148 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Conheça Solitude, o fotolivro independente de Flávio G. Souza.">
+  <meta name="description" content="Editora independente de fotografia. Conheça o trabalho de Flávio G. Souza e folheie nossos livros.">
+  <meta name="theme-color" content="#88cccd">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Gsouza Editora">
+  <meta property="og:description" content="Fotografia independente em livro. Conheça o trabalho de Flávio G. Souza e folheie nossas publicações.">
+  <meta property="og:image" content="https://gabrielmendesfho.github.io/solitude-previa/images/editora.jpg">
+  <meta property="og:image:alt" content="Gsouza Editora e fotografia de cena de Por Elise, de Flávio G. Souza">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Solitude — Flávio G. Souza">
-  <meta property="og:description" content="Prévia do site do fotolivro independente de Flávio G. Souza.">
   <meta property="og:url" content="https://gabrielmendesfho.github.io/solitude-previa/">
-  <meta property="og:image" content="https://gabrielmendesfho.github.io/solitude-previa/images/capa.webp">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
-  <meta name="theme-color" content="#f7f6f0">
-  <title>Solitude — Fotolivro de Flávio G. Souza</title>
-  <link rel="stylesheet" href="./styles.css">
-  <script type="module" src="./previa.js"></script>
+  <title>Gsouza Editora — Fotografia independente</title>
+  <link rel="icon" type="image/svg+xml" href="./marca.svg">
+  <link rel="preload" href="./fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css?v=c0fb80590d">
+  <script defer src="./previa.js?v=c0fb80590d"></script>
 </head>
-<body>
+<body id="inicio">
   <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
-  <div class="preview-note">Prévia do site · Compra simulada, com valores de exemplo</div>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="wordmark" href="./" aria-label="Flávio G. Souza, início">
-        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-        <span>Flávio G. Souza</span>
+      <a class="wordmark" href="#inicio" aria-label="Gsouza Editora, início">
+        <img class="brand-mark" src="./marca.svg" width="44" height="39" alt="">
+        Gsouza Editora
       </a>
       <nav aria-label="Menu principal">
-        <a href="#livros" aria-current="location">Livros</a>
         <a href="#editora">A editora</a>
+        <a href="#livros">Lançamento</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#contato">Contato <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4 20 20M5 20h15V5"/></svg></a>
       </nav>
-      <a class="header-order" href="#comprar">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h16l1 13H3L4 8Z"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></svg>
-        <span>Pedido</span>
-      </a>
     </div>
   </header>
   <main id="conteudo">
-    <section class="container press-intro" id="editora" aria-labelledby="press-title">
-      <h2 class="eyebrow" id="press-title">A editora</h2>
-      <p>Criada por Flávio G. Souza para publicar seus próprios projetos, a editora estreia com <em>Solitude</em>.</p>
-    </section>
-    <section class="container product" id="livros" aria-labelledby="book-title">
-      <figure class="product-media">
-        <div class="stage" id="book-stage">
-          <img id="book-image" class="book-image" src="./images/capa.webp" alt="Capa de Solitude, com letras brancas sobre fundo preto" fetchpriority="high">
+    <section class="press-intro" id="editora" aria-labelledby="press-title">
+      <div class="container intro-grid">
+        <div class="intro-copy">
+          <p class="eyebrow">Editora independente</p>
+          <h1 id="press-title">Flávio <br>G. Souza</h1>
+          <p class="intro-text">A Gsouza Editora publica os ensaios de Flávio&nbsp;G.&nbsp;Souza. Das ruas aos palcos, o fotógrafo observa como a luz desenha a cidade e transforma os gestos em cena.</p>
+          <a class="intro-link" href="#livros">Ver lançamento
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v19m-8-8 8 8 8-8"/></svg>
+          </a>
         </div>
-        <figcaption class="stage-footer">
-          <span id="book-caption">Capa de Solitude</span>
-          <div class="gallery-controls" id="gallery-controls" role="group" aria-label="Imagens do livro" hidden>
-            <button type="button" data-view="0" aria-label="Ver capa" aria-pressed="true"><span></span></button>
-            <button type="button" data-view="1" aria-label="Ver páginas internas" aria-pressed="false"><span></span></button>
-            <button type="button" data-view="2" aria-label="Ver fotografia do miolo" aria-pressed="false"><span></span></button>
+        <figure class="portfolio" aria-label="Fotografias de Flávio G. Souza" tabindex="0">
+          <div class="portfolio-images">
+            <img src="./images/por-elise.webp" width="1440" height="1083" fetchpriority="high" alt="Atriz em primeiro plano com as mãos estendidas na peça Por Elise" data-title="Por Elise" data-detail="Vitória, ES · 2025">
+            <img src="./images/danca.jpg" width="794" height="601" alt="Bailarina de braços abertos sob um foco de luz no palco" data-title="Dança" data-detail="Fotografia de palco" hidden>
           </div>
-        </figcaption>
-      </figure>
-      <div class="product-copy">
-        <p class="eyebrow book-category" id="book-format">Fotolivro independente</p>
-        <h1 id="book-title">Solitude</h1>
-        <p class="byline">por <span id="book-author">Flávio G. Souza</span></p>
-        <p class="description" id="book-description">Ruas, arquitetura, luz e sombra. Uma edição independente que reúne fotografias em preto e branco de São Paulo.</p>
+          <figcaption>
+            <span class="photo-credit" aria-live="polite"><strong>Por Elise</strong> <span>Vitória, ES · 2025</span></span>
+            <span class="pager" role="group" aria-label="Navegar pelas fotografias">
+              <button type="button" data-step="-1" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12H2m8-8-8 8 8 8"/></svg></button>
+              <span class="counter">01 / 02</span>
+              <button type="button" data-step="1" aria-label="Próxima foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20m-8-8 8 8-8 8"/></svg></button>
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
 
-        <div class="purchase" id="comprar">
+    <section class="container product" id="livros" aria-labelledby="book-title">
+      <button class="stage" id="book-stage" type="button" aria-label="Abrir prévia do livro">
+        <span class="book-stack">
+          <img id="sample-image" src="./images/miolo-contatos.webp" alt="">
+          <img id="book-image" src="./images/solitude.jpg" alt="Capa de Solitude">
+        </span>
+        <svg class="expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+      </button>
+      <div class="product-copy">
+        <p class="eyebrow" id="book-category">Lançamento</p>
+        <h2 id="book-title">Solitude</h2>
+        <p class="byline"><span id="book-author">Flávio G. Souza</span> <span aria-hidden="true">·</span> <span id="book-format">Fotolivro independente</span></p>
+        <p class="description" id="book-description">Nas ruas de São Paulo, uma silhueta atravessa a luz e uma sombra recorta a calçada. Em preto e branco, Flávio G. Souza fotografa os intervalos de silêncio da cidade.</p>
+        <div class="book-actions">
+          <button type="button" class="button button-primary" id="read-book">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5q5-2 10 1 5-3 10-1v14q-5-2-10 1-5-3-10-1ZM12 6v14"/></svg>
+            <span>Folhear livro</span>
+          </button>
+          <a class="contact-book" id="contact-book" href="mailto:editoragsouza@gmail.com?subject=Solitude">Consultar disponibilidade <span aria-hidden="true">↗</span></a>
+        </div>
+        <details class="purchase" id="comprar">
+          <summary>Simular frete e compra</summary>
           <div class="price-line">
-            <p class="price is-placeholder" id="book-price">Preço a confirmar</p>
+            <p class="price" id="book-price"></p>
             <span class="edition-label">Edição impressa</span>
           </div>
-          <label class="zip-label" for="cep">Simule o frete por CEP</label>
-          <form class="zip-form" id="shipping-form">
-            <input id="cep" type="text" inputmode="numeric" autocomplete="off" placeholder="00000-000" maxlength="9" aria-describedby="shipping-feedback" required>
-            <button type="submit">Calcular <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
-          </form>
-          <div id="shipping-feedback" class="feedback" role="status" aria-live="polite">Experimente com o CEP 01001-000.</div>
-          <fieldset class="shipping-results" id="shipping-results" hidden>
-            <legend>Opções de entrega</legend>
-            <div id="shipping-options"></div>
-          </fieldset>
-          <div id="purchase-total" class="purchase-total" hidden><span>Total de exemplo com frete</span><strong></strong></div>
-          <button type="button" class="button button-primary buy-button" id="open-checkout">
-            Simular compra com Pix
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
-          </button>
-          <p class="buy-note">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m12 2 10 10-10 10L2 12 12 2Z"/><path d="m7 14 4.3-4.3a1 1 0 0 1 1.4 0L17 14"/></svg>
-            Pagamento exclusivamente por Pix
-          </p>
-
-        </div>
+          <div id="delivery">
+            <label class="zip-label" for="cep">Simule o frete</label>
+            <form class="zip-form" id="shipping-form">
+              <input id="cep" name="cep" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9" aria-describedby="shipping-feedback" required>
+              <button type="submit">Calcular <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+            </form>
+            <div id="shipping-feedback" class="feedback" role="status" aria-live="polite">Use um CEP de exemplo. A simulação acontece neste navegador.</div>
+            <fieldset class="shipping-results" id="shipping-results" hidden>
+              <legend>Opções de entrega</legend>
+              <div id="shipping-options"></div>
+            </fieldset>
+            <div id="purchase-total" class="purchase-total" hidden><span>Total com frete</span><strong></strong></div>
+            <button type="button" class="button button-primary buy-button" id="open-checkout">
+              Simular compra com Pix
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+            </button>
+            <p class="buy-note">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m12 2 10 10-10 10L2 12 12 2Z"/><path d="m7 14 4.3-4.3a1 1 0 0 1 1.4 0L17 14"/></svg>
+              Demonstração com valores fictícios, sem cobrança.
+            </p>
+          </div>
+        </details>
+        <p id="catalog-error" class="feedback error" role="status" hidden></p>
       </div>
     </section>
 
-    <section class="inside" id="edicao" aria-labelledby="inside-title">
-      <div class="container inside-inner">
-        <div class="inside-copy">
-          <p class="eyebrow">Por dentro da edição</p>
-          <h2 id="inside-title">Em preto<br> e branco.</h2>
-          <p>Uma prévia de <em>Solitude</em>, da página de contatos às fotografias impressas em página inteira.</p>
-        </div>
-        <button class="inside-image" type="button" data-preview="./images/miolo-contatos.webp" data-preview-alt="Página de Solitude com uma grade de fotografias urbanas em preto e branco" aria-label="Ampliar página com grade de fotografias">
-          <img src="./images/miolo-contatos.webp" alt="Página de Solitude com uma grade de fotografias urbanas em preto e branco" loading="lazy">
-          <span aria-hidden="true">↗</span>
-        </button>
-        <button class="inside-image" type="button" data-preview="./images/miolo-foto.webp" data-preview-alt="Detalhe de uma fotografia em preto e branco com sombras em diagonal" aria-label="Ampliar fotografia do livro">
-          <img src="./images/miolo-foto.webp" alt="Detalhe de uma fotografia em preto e branco com sombras em diagonal" loading="lazy">
-          <span aria-hidden="true">↗</span>
-        </button>
-      </div>
-    </section>
-
-    <section class="container more-books" id="catalogo" aria-labelledby="catalog-title" hidden>
-      <h2 id="catalog-title">Outros livros</h2>
+    <section class="container more-books" id="catalogo" aria-labelledby="catalog-title">
+      <h2 id="catalog-title">Catálogo</h2>
       <div class="catalog-grid" id="catalog-grid"></div>
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer" id="contato">
     <div class="container footer-inner">
-      <a class="wordmark" href="./" aria-label="Flávio G. Souza, início">
-        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-        <span>Flávio G. Souza</span>
-      </a>
-      <a class="social" href="https://www.instagram.com/flavio_gsouza/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
+      <div>
+        <h2 class="eyebrow">Contato</h2>
+        <a class="email" href="mailto:editoragsouza@gmail.com">editoragsouza@gmail.com <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="socials">
+        <a href="https://www.instagram.com/flavio_gsouza/" target="_blank" rel="noopener noreferrer">Instagram do fotógrafo <span aria-hidden="true">↗</span></a>
+        <a href="https://flaviogsouza.wordpress.com/" target="_blank" rel="noopener noreferrer">Blog do fotógrafo <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="footer-line">
+        <a class="wordmark" href="#inicio"><img class="brand-mark" src="./marca.svg" alt="">Gsouza Editora</a>
+        <a href="#inicio">Voltar ao topo ↑</a>
+      </div>
     </div>
   </footer>
 
   <dialog class="dialog checkout-dialog" id="checkout" aria-labelledby="checkout-title">
     <div class="dialog-header">
-      <h2 id="checkout-title">Seu pedido</h2>
+      <h2 id="checkout-title">Pedido de exemplo</h2>
       <button type="button" class="close-button" data-close="checkout" aria-label="Fechar pedido">×</button>
     </div>
-    <p class="eyebrow">Simulação de compra</p>
     <p id="preview-destination" class="checkout-caption"></p>
     <dl class="preview-summary">
       <div><dt>Solitude · 1 exemplar</dt><dd id="preview-book"></dd></div>
@@ -140,11 +155,21 @@
     <button type="button" class="button button-primary" data-close="checkout">Voltar à prévia</button>
   </dialog>
 
-
-  <dialog class="dialog image-dialog" id="image-preview" aria-label="Imagem ampliada de Solitude">
-    <button type="button" class="close-button" data-close="image-preview" aria-label="Fechar imagem">×</button>
-    <img alt="">
+  <dialog class="dialog image-dialog" id="image-preview" aria-labelledby="reader-title">
+    <div class="dialog-header">
+      <h2 id="reader-title">Solitude</h2>
+      <button type="button" class="close-button" data-close="image-preview" aria-label="Fechar prévia">×</button>
+    </div>
+    <img id="page-image" alt="">
+    <div class="reader-controls">
+      <span id="page-label" aria-live="polite"></span>
+      <div class="pager" role="group" aria-label="Folhear livro">
+        <button type="button" data-step="-1" aria-label="Página anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12H2m8-8-8 8 8 8"/></svg></button>
+        <span class="counter"></span>
+        <button type="button" data-step="1" aria-label="Próxima página"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20m-8-8 8 8-8 8"/></svg></button>
+      </div>
+    </div>
   </dialog>
-  <noscript><p class="container">Ative o JavaScript para ver a galeria e simular o frete.</p></noscript>
+  <noscript><p class="container">Ative o JavaScript para folhear os livros e consultar o catálogo.</p></noscript>
 </body>
 </html>
