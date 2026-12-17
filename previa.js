@@ -109,8 +109,7 @@ function renderCatalog(books) {
   if (!book) throw new Error("Catálogo indisponível.");
   if (id) document.title = book.title + " — Editora Gsouza";
   if (book !== books[0]) {
-    const latest = "?livro=" + encodeURIComponent(books[0].id) + "#livros";
-    document.querySelectorAll('nav a[href="#livros"], .intro-link').forEach(link => { link.href = latest; });
+    document.querySelector(".intro-link").href = "?livro=" + encodeURIComponent(books[0].id) + "#livros";
   }
   get("book-category").textContent = book === books[0] ? "Lançamento" : book === featured ? "Em destaque" : "Do catálogo";
   get("book-title").textContent = book.title;
