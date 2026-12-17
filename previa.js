@@ -1,8 +1,6 @@
 "use strict";
 const get = id => document.getElementById(id);
 const reader = get("image-preview");
-const portfolio = document.querySelector(".portfolio");
-const shots = [...portfolio.querySelectorAll("img")];
 const price = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
 const formatPrice = cents => price.format(cents / 100);
 
@@ -37,11 +35,16 @@ function pager(root, length, draw) {
   return show;
 }
 
-pager(portfolio, shots.length, index => {
-  shots.forEach((shot, i) => { shot.hidden = i !== index; });
-  portfolio.querySelector(".photo-credit strong").textContent = shots[index].dataset.title;
-  portfolio.querySelector(".photo-credit span").textContent = shots[index].dataset.detail;
-})(0);
+const menu = document.querySelector(".site-menu");
+menu.querySelector("nav").addEventListener("click", event => {
+  if (event.target.closest("a")) menu.open = false;
+});
+menu.addEventListener("keydown", event => {
+  if (event.key === "Escape" && menu.open) {
+    menu.open = false;
+    menu.querySelector("summary").focus();
+  }
+});
 
 document.querySelectorAll("[data-close]").forEach(button => {
   button.addEventListener("click", () => {
@@ -104,7 +107,7 @@ function renderCatalog(books) {
   const featured = books.find(item => item.featured) || books[0];
   const book = books.find(item => item.id === id) || featured;
   if (!book) throw new Error("Catálogo indisponível.");
-  if (id) document.title = book.title + " — Gsouza Editora";
+  if (id) document.title = book.title + " — Editora Gsouza";
   if (book !== books[0]) {
     const latest = "?livro=" + encodeURIComponent(books[0].id) + "#livros";
     document.querySelectorAll('nav a[href="#livros"], .intro-link').forEach(link => { link.href = latest; });
@@ -121,85 +124,37 @@ function renderCatalog(books) {
 }
 
 renderCatalog([{"id":"solitude","title":"Solitude","author":"Flávio G. Souza","format":"Fotolivro independente","description":"Nas ruas de São Paulo, uma silhueta atravessa a luz e uma sombra recorta a calçada. Em preto e branco, Flávio G. Souza fotografa os intervalos de silêncio da cidade.","cover":"./images/solitude.jpg","coverAlt":"Capa de Solitude com o título em branco entre grandes letras recortadas sobre fundo escuro","samples":[{"src":"./images/miolo-contatos.webp","alt":"Folha de contatos com fotografias das ruas de São Paulo em preto e branco"},{"src":"./images/miolo-foto.webp","alt":"Luz e sombras em diagonal em uma página de Solitude"}]}]);
-const byId = id => document.getElementById(id);
-// Os preços e prazos servem apenas para visualizar a proposta.
-const exampleBookPrice = 9000;
-const currency = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
-const amount = cents => currency.format(cents / 100);
-const cep = byId("cep");
-const feedback = byId("shipping-feedback");
-const results = byId("shipping-results");
-const total = byId("purchase-total");
-const hint = feedback.textContent;
-const example = byId("book-price");
-example.textContent = amount(exampleBookPrice) + " (exemplo)";
-let selected;
+const demoCheckout = document.getElementById("checkout");
+const demoCep = document.getElementById("cep");
+const demoFeedback = document.getElementById("shipping-feedback");
+const demoResult = document.getElementById("shipping-results");
+const demoPriceCents = Number(document.getElementById("comprar").dataset.priceCents);
+const demoFreightCents = 1800;
 
-function selectOption(option) {
-  selected = option;
-  total.querySelector("strong").textContent = amount(exampleBookPrice + option.cents);
-}
+document.getElementById("open-checkout").addEventListener("click", () => demoCheckout.showModal());
 
-function deliveryOption(option, index) {
-  const row = document.createElement("label");
-  row.className = "shipping-choice";
-  const radio = document.createElement("input");
-  radio.type = "radio";
-  radio.name = "frete";
-  radio.checked = index === 0;
-  radio.addEventListener("change", () => selectOption(option));
-  const name = document.createElement("span");
-  const days = document.createElement("small");
-  days.textContent = option.days + " dias úteis";
-  name.append(option.name, days);
-  const value = document.createElement("strong");
-  value.textContent = amount(option.cents);
-  row.append(radio, name, value);
-  return row;
-}
+demoCep.addEventListener("input", () => {
+  const digits = demoCep.value.replace(/\D/g, "").slice(0, 8);
+  demoCep.value = digits.length > 5 ? digits.slice(0, 5) + "-" + digits.slice(5) : digits;
+  demoCep.removeAttribute("aria-invalid");
+  demoFeedback.classList.remove("error");
+  demoFeedback.textContent = "";
+  demoResult.hidden = true;
+});
 
-function simulate() {
-  if (!/^\d{5}-\d{3}$/.test(cep.value)) {
-    feedback.classList.add("error");
-    feedback.textContent = "Informe os 8 dígitos do CEP para simular a entrega.";
-    cep.focus();
+document.getElementById("shipping-form").addEventListener("submit", event => {
+  event.preventDefault();
+  if (!/^\d{5}-\d{3}$/.test(demoCep.value)) {
+    demoResult.hidden = true;
+    demoCep.setAttribute("aria-invalid", "true");
+    demoFeedback.classList.add("error");
+    demoFeedback.textContent = "Informe os 8 dígitos do CEP.";
+    demoCep.focus();
     return;
   }
-  const firstDigit = Number(cep.value[0]);
-  const options = [
-    { name: "Entrega padrão", days: 4 + firstDigit, cents: 1600 + firstDigit * 100 },
-    { name: "Entrega expressa", days: 2 + Math.floor(firstDigit / 2), cents: 2600 + firstDigit * 150 }
-  ];
-  feedback.classList.remove("error");
-  feedback.textContent = "Valores e prazos ilustrativos para esta prévia.";
-  byId("shipping-options").replaceChildren(...options.map(deliveryOption));
-  selectOption(options[0]);
-  results.hidden = false;
-  total.hidden = false;
-}
 
-cep.addEventListener("input", () => {
-  const digits = cep.value.replace(/\D/g, "").slice(0, 8);
-  cep.value = digits.length > 5 ? digits.slice(0, 5) + "-" + digits.slice(5) : digits;
-  selected = undefined;
-  results.hidden = true;
-  total.hidden = true;
-  feedback.classList.remove("error");
-  feedback.textContent = hint;
-  if (digits.length === 8) simulate();
-});
-
-byId("shipping-form").addEventListener("submit", event => {
-  event.preventDefault();
-  simulate();
-});
-byId("open-checkout").addEventListener("click", () => {
-  if (!selected) simulate();
-  if (!selected) return;
-  byId("preview-destination").textContent = "CEP " + cep.value + " · " + selected.days + " dias úteis";
-  byId("preview-book").textContent = amount(exampleBookPrice);
-  byId("preview-service").textContent = selected.name;
-  byId("preview-freight").textContent = amount(selected.cents);
-  byId("preview-total").textContent = amount(exampleBookPrice + selected.cents);
-  byId("checkout").showModal();
+  document.getElementById("preview-book").textContent = formatPrice(demoPriceCents);
+  document.getElementById("preview-freight").textContent = formatPrice(demoFreightCents);
+  document.getElementById("preview-total").textContent = formatPrice(demoPriceCents + demoFreightCents);
+  demoResult.hidden = false;
 });

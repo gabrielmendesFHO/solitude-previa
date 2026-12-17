@@ -3,65 +3,52 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Editora independente de fotografia. Conheça o trabalho de Flávio G. Souza e folheie nossos livros.">
+  <meta name="description" content="Conheça a Editora Gsouza, suas publicações de fotografia e o fotolivro de estreia Solitude.">
   <meta name="theme-color" content="#88cccd">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:title" content="Gsouza Editora">
-  <meta property="og:description" content="Fotografia independente em livro. Conheça o trabalho de Flávio G. Souza e folheie nossas publicações.">
+  <meta property="og:title" content="Editora Gsouza">
+  <meta property="og:description" content="Publicações independentes de fotografia. Folheie Solitude, o primeiro lançamento da Editora Gsouza.">
   <meta property="og:image" content="https://gabrielmendesfho.github.io/solitude-previa/images/editora.jpg">
-  <meta property="og:image:alt" content="Gsouza Editora e fotografia de cena de Por Elise, de Flávio G. Souza">
+  <meta property="og:image:alt" content="Logotipo da Editora Gsouza ao lado da capa do fotolivro Solitude">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
   <meta property="og:url" content="https://gabrielmendesfho.github.io/solitude-previa/">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
-  <title>Gsouza Editora — Fotografia independente</title>
+  <title>Editora Gsouza — Fotografia independente</title>
   <link rel="icon" type="image/svg+xml" href="./marca.svg">
   <link rel="preload" href="./fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=c0fb80590d">
-  <script defer src="./previa.js?v=c0fb80590d"></script>
+  <link rel="stylesheet" href="./styles.css?v=bf91242d65">
+  <script defer src="./previa.js?v=bf91242d65"></script>
 </head>
 <body id="inicio">
   <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="wordmark" href="#inicio" aria-label="Gsouza Editora, início">
-        <img class="brand-mark" src="./marca.svg" width="44" height="39" alt="">
-        Gsouza Editora
+      <a class="wordmark" href="#inicio" aria-label="Editora Gsouza, início">
+        <img class="press-logo" src="./images/logo-editora.png" width="720" height="240" alt="">
       </a>
-      <nav aria-label="Menu principal">
-        <a href="#editora">A editora</a>
-        <a href="#livros">Lançamento</a>
-        <a href="#catalogo">Catálogo</a>
-        <a href="#contato">Contato <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4 20 20M5 20h15V5"/></svg></a>
-      </nav>
+      <details class="site-menu">
+        <summary>Menu <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary>
+        <nav aria-label="Menu principal">
+          <a href="#editora">A editora</a>
+          <a href="#livros">Lançamento</a>
+          <a href="#catalogo">Catálogo</a>
+          <a href="#contato">Contato</a>
+        </nav>
+      </details>
     </div>
   </header>
   <main id="conteudo">
     <section class="press-intro" id="editora" aria-labelledby="press-title">
-      <div class="container intro-grid">
+      <div class="container intro-inner">
         <div class="intro-copy">
-          <p class="eyebrow">Editora independente</p>
-          <h1 id="press-title">Flávio <br>G. Souza</h1>
-          <p class="intro-text">A Gsouza Editora publica os ensaios de Flávio&nbsp;G.&nbsp;Souza. Das ruas aos palcos, o fotógrafo observa como a luz desenha a cidade e transforma os gestos em cena.</p>
+          <h1 id="press-title">Editora<br>Gsouza</h1>
+          <p class="intro-text">Publicamos ensaios fotográficos em edições independentes. Nossa proposta é dar forma de livro a trabalhos autorais e criar espaço para olhar cada imagem com tempo.</p>
           <a class="intro-link" href="#livros">Ver lançamento
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v19m-8-8 8 8 8-8"/></svg>
           </a>
         </div>
-        <figure class="portfolio" aria-label="Fotografias de Flávio G. Souza" tabindex="0">
-          <div class="portfolio-images">
-            <img src="./images/por-elise.webp" width="1440" height="1083" fetchpriority="high" alt="Atriz em primeiro plano com as mãos estendidas na peça Por Elise" data-title="Por Elise" data-detail="Vitória, ES · 2025">
-            <img src="./images/danca.jpg" width="794" height="601" alt="Bailarina de braços abertos sob um foco de luz no palco" data-title="Dança" data-detail="Fotografia de palco" hidden>
-          </div>
-          <figcaption>
-            <span class="photo-credit" aria-live="polite"><strong>Por Elise</strong> <span>Vitória, ES · 2025</span></span>
-            <span class="pager" role="group" aria-label="Navegar pelas fotografias">
-              <button type="button" data-step="-1" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12H2m8-8-8 8 8 8"/></svg></button>
-              <span class="counter">01 / 02</span>
-              <button type="button" data-step="1" aria-label="Próxima foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20m-8-8 8 8-8 8"/></svg></button>
-            </span>
-          </figcaption>
-        </figure>
       </div>
     </section>
 
@@ -85,34 +72,13 @@
           </button>
           <a class="contact-book" id="contact-book" href="mailto:editoragsouza@gmail.com?subject=Solitude">Consultar disponibilidade <span aria-hidden="true">↗</span></a>
         </div>
-        <details class="purchase" id="comprar">
-          <summary>Simular frete e compra</summary>
-          <div class="price-line">
-            <p class="price" id="book-price"></p>
-            <span class="edition-label">Edição impressa</span>
+        <div class="purchase demo-offer" id="comprar" data-price-cents="9500">
+          <div>
+            <p class="demo-price-label">Preço de lançamento · prévia</p>
+            <p class="demo-price"><s aria-label="Preço de referência R$ 120,00">R$ 120,00</s> <strong>R$ 95,00</strong></p>
           </div>
-          <div id="delivery">
-            <label class="zip-label" for="cep">Simule o frete</label>
-            <form class="zip-form" id="shipping-form">
-              <input id="cep" name="cep" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9" aria-describedby="shipping-feedback" required>
-              <button type="submit">Calcular <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
-            </form>
-            <div id="shipping-feedback" class="feedback" role="status" aria-live="polite">Use um CEP de exemplo. A simulação acontece neste navegador.</div>
-            <fieldset class="shipping-results" id="shipping-results" hidden>
-              <legend>Opções de entrega</legend>
-              <div id="shipping-options"></div>
-            </fieldset>
-            <div id="purchase-total" class="purchase-total" hidden><span>Total com frete</span><strong></strong></div>
-            <button type="button" class="button button-primary buy-button" id="open-checkout">
-              Simular compra com Pix
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
-            </button>
-            <p class="buy-note">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m12 2 10 10-10 10L2 12 12 2Z"/><path d="m7 14 4.3-4.3a1 1 0 0 1 1.4 0L17 14"/></svg>
-              Demonstração com valores fictícios, sem cobrança.
-            </p>
-          </div>
-        </details>
+          <button type="button" class="button button-primary" id="open-checkout" aria-haspopup="dialog">Simular compra</button>
+        </div>
         <p id="catalog-error" class="feedback error" role="status" hidden></p>
       </div>
     </section>
@@ -129,12 +95,8 @@
         <h2 class="eyebrow">Contato</h2>
         <a class="email" href="mailto:editoragsouza@gmail.com">editoragsouza@gmail.com <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="socials">
-        <a href="https://www.instagram.com/flavio_gsouza/" target="_blank" rel="noopener noreferrer">Instagram do fotógrafo <span aria-hidden="true">↗</span></a>
-        <a href="https://flaviogsouza.wordpress.com/" target="_blank" rel="noopener noreferrer">Blog do fotógrafo <span aria-hidden="true">↗</span></a>
-      </div>
       <div class="footer-line">
-        <a class="wordmark" href="#inicio"><img class="brand-mark" src="./marca.svg" alt="">Gsouza Editora</a>
+        <a class="wordmark" href="#inicio" aria-label="Editora Gsouza, início"><img class="press-logo" src="./images/logo-editora.png" width="720" height="240" alt=""></a>
         <a href="#inicio">Voltar ao topo ↑</a>
       </div>
     </div>
@@ -142,17 +104,24 @@
 
   <dialog class="dialog checkout-dialog" id="checkout" aria-labelledby="checkout-title">
     <div class="dialog-header">
-      <h2 id="checkout-title">Pedido de exemplo</h2>
-      <button type="button" class="close-button" data-close="checkout" aria-label="Fechar pedido">×</button>
+      <h2 id="checkout-title">Simular compra</h2>
+      <button type="button" class="close-button" data-close="checkout" aria-label="Fechar simulação">×</button>
     </div>
-    <p id="preview-destination" class="checkout-caption"></p>
-    <dl class="preview-summary">
-      <div><dt>Solitude · 1 exemplar</dt><dd id="preview-book"></dd></div>
-      <div><dt id="preview-service"></dt><dd id="preview-freight"></dd></div>
-      <div><dt>Total de exemplo</dt><dd id="preview-total"></dd></div>
-    </dl>
-    <p class="checkout-caption">Na loja, o leitor informará o endereço de entrega e receberá um QR Code e o código Pix copia e cola. Nesta prévia, os valores são ilustrativos e nenhum pagamento será gerado.</p>
-    <button type="button" class="button button-primary" data-close="checkout">Voltar à prévia</button>
+    <p class="checkout-caption">Use um CEP de exemplo para ver o frete e o prazo. Esta prévia não gera pedidos nem cobranças.</p>
+    <label class="zip-label" for="cep">CEP</label>
+    <form class="zip-form" id="shipping-form" method="dialog" novalidate>
+      <input id="cep" type="text" inputmode="numeric" autocomplete="off" placeholder="00000-000" maxlength="9" aria-describedby="shipping-feedback" required autofocus>
+      <button type="submit">Calcular frete</button>
+    </form>
+    <p id="shipping-feedback" class="feedback" role="status"></p>
+    <div aria-live="polite">
+      <dl class="preview-summary" id="shipping-results" hidden>
+        <div><dt>Solitude · 1 exemplar</dt><dd id="preview-book"></dd></div>
+        <div><dt>Frete de exemplo</dt><dd id="preview-freight"></dd></div>
+        <div><dt>Prazo ilustrativo</dt><dd>7 a 15 dias</dd></div>
+        <div><dt>Total de exemplo</dt><dd id="preview-total"></dd></div>
+      </dl>
+    </div>
   </dialog>
 
   <dialog class="dialog image-dialog" id="image-preview" aria-labelledby="reader-title">
